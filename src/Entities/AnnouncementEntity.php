@@ -122,7 +122,7 @@ class AnnouncementEntity extends DocumentEntity
             ->published()
             ->get()
             ->map(fn (Announcement $announcement): array => [
-                'loc' => route('announcements.show', ['slug' => $announcement->getAttribute('slug')]),
+                'loc'     => route('announcements.show', ['slug' => $announcement->getAttribute('slug')]),
                 'lastmod' => optional($announcement->getAttribute('updated_at'))->toAtomString(),
             ])
             ->all();

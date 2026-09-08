@@ -20,14 +20,14 @@ class AnnouncementFactory extends Factory
     public function definition(): array
     {
         return [
-            'title' => $this->faker->sentence(),
-            'content' => $this->faker->paragraphs(3, true),
+            'title'       => $this->faker->sentence(),
+            'content'     => $this->faker->paragraphs(3, true),
             'description' => $this->faker->sentence(),
-            'gallery' => [],
-            'is_notice' => false,
-            'is_secret' => false,
-            'approved' => 30,
-            'public_at' => now(),
+            'gallery'     => [],
+            'is_notice'   => false,
+            'is_secret'   => false,
+            'approved'    => 30,
+            'public_at'   => now(),
         ];
     }
 

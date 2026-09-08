@@ -27,13 +27,13 @@ class AnnouncementController extends Controller
             ->orderByDesc('documents.public_at')
             ->paginate(15)
             ->through(fn (Announcement $announcement): array => [
-                'id' => $announcement->getKey(),
-                'title' => $announcement->getAttribute('title'),
-                'slug' => $announcement->getAttribute('slug'),
+                'id'          => $announcement->getKey(),
+                'title'       => $announcement->getAttribute('title'),
+                'slug'        => $announcement->getAttribute('slug'),
                 'description' => $announcement->getAttribute('description'),
-                'is_notice' => (bool) $announcement->getAttribute('is_notice'),
-                'read_count' => (int) $announcement->getAttribute('read_count'),
-                'public_at' => optional($announcement->getAttribute('public_at'))->toDateTimeString(),
+                'is_notice'   => (bool) $announcement->getAttribute('is_notice'),
+                'read_count'  => (int) $announcement->getAttribute('read_count'),
+                'public_at'   => optional($announcement->getAttribute('public_at'))->toDateTimeString(),
             ]);
 
         return Inertia::render('announcement/index', [
@@ -56,14 +56,14 @@ class AnnouncementController extends Controller
 
         return Inertia::render('announcement/show', [
             'announcement' => [
-                'id' => $announcement->getKey(),
-                'title' => $announcement->getAttribute('title'),
-                'slug' => $announcement->getAttribute('slug'),
+                'id'          => $announcement->getKey(),
+                'title'       => $announcement->getAttribute('title'),
+                'slug'        => $announcement->getAttribute('slug'),
                 'description' => $announcement->getAttribute('description'),
-                'content' => $announcement->getAttribute('content'),
-                'gallery' => $announcement->getAttribute('gallery') ?? [],
-                'read_count' => (int) $announcement->getAttribute('read_count'),
-                'public_at' => optional($announcement->getAttribute('public_at'))->toDateTimeString(),
+                'content'     => $announcement->getAttribute('content'),
+                'gallery'     => $announcement->getAttribute('gallery') ?? [],
+                'read_count'  => (int) $announcement->getAttribute('read_count'),
+                'public_at'   => optional($announcement->getAttribute('public_at'))->toDateTimeString(),
             ],
         ]);
     }

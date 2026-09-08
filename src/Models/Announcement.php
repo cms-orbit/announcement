@@ -17,12 +17,12 @@ use Illuminate\Support\Carbon;
  * the central documents / document_contents tables managed by DocumentModel.
  * Only the domain-specific gallery column lives on the announcements table.
  *
- * @property string|null $title
- * @property string|null $slug
- * @property string|null $content
- * @property int $read_count
+ * @property string|null            $title
+ * @property string|null            $slug
+ * @property string|null            $content
+ * @property int                    $read_count
  * @property array<int, mixed>|null $gallery
- * @property Carbon|null $public_at
+ * @property Carbon|null            $public_at
  */
 class Announcement extends DocumentModel
 {
@@ -36,15 +36,15 @@ class Announcement extends DocumentModel
      * @var array<string, string>
      */
     protected $casts = [
-        'read_count' => 'integer',
+        'read_count'    => 'integer',
         'comment_count' => 'integer',
-        'assent_count' => 'integer',
+        'assent_count'  => 'integer',
         'dissent_count' => 'integer',
-        'gallery' => 'array',
-        'is_notice' => 'boolean',
-        'is_secret' => 'boolean',
-        'approved' => 'integer',
-        'public_at' => 'datetime',
+        'gallery'       => 'array',
+        'is_notice'     => 'boolean',
+        'is_secret'     => 'boolean',
+        'approved'      => 'integer',
+        'public_at'     => 'datetime',
     ];
 
     public function documentType(): string
