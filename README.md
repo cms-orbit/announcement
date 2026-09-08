@@ -90,6 +90,10 @@ export { default } from '@cms-orbit/announcement/pages/announcement/show';
 
 ## 업데이트 노트
 
+### 4.3.1
+
+- **`inertiajs/inertia-laravel` `^3.0` 을 명시 선언했습니다**: `AnnouncementController` 가 `Inertia::render()` 를 가드 없이 쓰는데 선언이 없어 `cms-orbit/core` 를 통한 전이 의존에 기대고 있었습니다. core 가 이 의존을 정리하는 순간 조용히 깨집니다.
+
 ### 4.3.0
 
 - **`cms-orbit/core` `^4.5` → `^4.6`**: core 4.6.0 이 `OrbitAccess` 라우팅 리졸버와 여러 관리자 화면 수정(PostgreSQL 500, strict mode, `orbit:install` 의 OrbitProvider 미등록)을 담고 있습니다.

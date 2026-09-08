@@ -2,6 +2,12 @@
 
 이 문서는 `cms-orbit/announcement`의 릴리스 노트를 기록합니다.
 
+## 4.3.1 - 2026-09-08
+
+### 변경
+
+- **`inertiajs/inertia-laravel` `^3.0` 을 명시 선언했습니다**: `AnnouncementController` 가 `Inertia::render()` 를 가드 없이 쓰는데 선언이 없어 `cms-orbit/core` 를 통한 전이 의존에 기대고 있었습니다. core 가 이 의존을 정리하는 순간 조용히 깨집니다.
+
 ## 4.3.0 - 2026-09-08
 
 ### 변경
